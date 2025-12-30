@@ -1,0 +1,461 @@
+/* Professional Dashboard Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --sidebar-bg: #1e1e2d;       
+    --sidebar-text: #9899ac;
+    --sidebar-active: #ffffff;
+    --bg-color: #f5f8fa;         
+    --card-bg: #ffffff;
+    --text-primary: #3f4254;
+    --text-secondary: #b5b5c3;
+    --accent-color: #00B8AC;     
+    --danger-color: #f1416c;
+    --warning-color: #ffc700;
+    --border-color: #eff2f5;
+    --sidebar-width: 260px;      /* 默认宽度 */
+    --sidebar-collapsed-width: 70px; /* 折叠后宽度 */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* Layout */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    transition: all 0.3s ease; /* 关键动画 */
+    white-space: nowrap; /* 防止文字换行 */
+}
+
+.brand {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* 图标和按钮两端对齐 */
+    padding: 0 20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    background: rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* 菜单切换按钮样式 */
+#sidebarToggle {
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--sidebar-text);
+    padding: 5px;
+    transition: 0.2s;
+}
+#sidebarToggle:hover { color: white; }
+
+.nav-links {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+    flex-grow: 1;
+    overflow-x: hidden; /* 隐藏溢出的内容 */
+}
+
+.nav-links li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+    border-left: 3px solid transparent;
+}
+
+.nav-links li a i {
+    min-width: 25px; /* 确保图标位置固定 */
+    font-size: 18px;
+    text-align: center;
+    margin-right: 10px; /* 图标和文字的间距 */
+}
+
+.nav-links li a span {
+    opacity: 1;
+    transition: opacity 0.2s;
+}
+
+.nav-links li.active a, .nav-links li a:hover {
+    background: #2b2b40;
+    color: var(--sidebar-active);
+    border-left-color: var(--accent-color);
+}
+
+.nav-links .spacer {
+    flex-grow: 1;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    margin-left: var(--sidebar-width); /* 对应 Sidebar 宽度 */
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease; /* 关键动画 */
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* --- Sidebar Collapse Logic (折叠逻辑) --- */
+
+/* 当 body 拥有 sidebar-collapsed 类时 */
+body.sidebar-collapsed .sidebar {
+    width: var(--sidebar-collapsed-width);
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: var(--sidebar-collapsed-width);
+    width: calc(100% - var(--sidebar-collapsed-width));
+}
+
+/* 隐藏 Logo 文字 */
+body.sidebar-collapsed .brand .logo-text {
+    display: none;
+}
+
+/* 居中 Logo 图标 */
+body.sidebar-collapsed .brand {
+    justify-content: center;
+    padding: 0;
+}
+
+/* 隐藏切换按钮 (可选，或者改变它的位置) */
+body.sidebar-collapsed #sidebarToggle {
+    display: none;
+}
+/* 或者让它在折叠时变成别的样式，这里简单起见我们可以在顶部导航栏加一个按钮来控制，
+   或者让点击 Logo 图标展开。为了简单，我们在 Brand 里只留 Logo 图标，点击 Sidebar 任意处或 hover 展开? 
+   不，标准的做法是保留图标居中。
+*/
+
+/* 隐藏菜单文字 */
+body.sidebar-collapsed .nav-links li a span {
+    opacity: 0;
+    display: none;
+}
+
+body.sidebar-collapsed .nav-links li a {
+    padding: 15px 0;
+    justify-content: center;
+}
+
+body.sidebar-collapsed .nav-links li a i {
+    margin-right: 0;
+}
+
+/* --- End Sidebar Collapse --- */
+
+/* Topbar */
+.topbar {
+    height: 70px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.03);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.search-box {
+    background: var(--bg-color);
+    padding: 8px 15px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    width: 300px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    margin-left: 10px;
+    width: 100%;
+    outline: none;
+    color: var(--text-primary);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification {
+    position: relative;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.badge-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background: var(--danger-color);
+    border-radius: 50%;
+    border: 1px solid white;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.avatar img {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+}
+
+/* Content Area */
+.content-wrapper {
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h2 { margin: 0; font-size: 22px; }
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.blue { background: #e1f0ff; color: #3699ff; }
+.green { background: #c9f7f5; color: #1bc5bd; }
+.purple { background: #eee5ff; color: #8950fc; }
+
+.stat-info h3 { margin: 0; font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+.stat-info .value { font-size: 24px; font-weight: 700; color: var(--text-primary); margin-top: 5px; }
+
+/* Table Section */
+.card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.03);
+    padding: 0; /* Let table fill */
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 { margin: 0; font-size: 16px; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+    background: #f9f9f9;
+    padding: 15px 25px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+td {
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* Product Cell */
+.product-cell { display: flex; align-items: center; gap: 15px; }
+.product-icon {
+    width: 40px; height: 40px;
+    background: #f5f8fa;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: #a1a5b7;
+}
+.product-name { font-weight: 600; color: var(--text-primary); }
+.product-id { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* Badges */
+.badge {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.badge-success { background: #e8fff3; color: #50cd89; }
+.badge-warning { background: #fff8dd; color: #ffc700; }
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: 0.2s;
+}
+.btn-primary { background: var(--accent-color); color: white; }
+.btn-primary:hover { background: #009e94; }
+
+.action-btn {
+    width: 32px; 
+    height: 32px;
+    border-radius: 6px;
+    border: none;
+    background: #f5f8fa;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-left: 5px;
+    transition: 0.2s;
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center;
+    text-decoration: none;
+}
+.action-btn:hover { background: var(--accent-color); color: white; }
+.btn-icon { background: #f5f8fa; color: var(--text-secondary); padding: 8px 15px; border-radius: 6px; border:none; font-weight:600; cursor:pointer;}
+
+/* Footer */
+.footer {
+    padding: 30px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: center;
+}
+
+.pagination {
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+}
+.pages button {
+    width: 30px; height: 30px;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+.pages button.active { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+/* 核心输入框样式 */
+input[type="text"], 
+input[type="number"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 14px 18px; /* 更大的内边距，更舒适 */
+    border: 2px solid #eaecf0; /* 默认浅灰色边框 */
+    border-radius: 10px; /* 更圆润的角 */
+    font-size: 15px; /* 字体加大一点点 */
+    color: var(--text-dark);
+    background-color: #fcfcfd; /* 极浅的灰白色 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* 悬停状态：边框轻微变深 */
+input[type="text"]:hover, 
+input[type="number"]:hover {
+    border-color: #d0d5dd;
+    background-color: #ffffff;
+}
+
+/* 聚焦状态：Logitech 青色发光效果 */
+input[type="text"]:focus, 
+input[type="number"]:focus {
+    background-color: #ffffff;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(0, 184, 172, 0.15); /* 漂亮的辉光 */
+    outline: none;
+}
+
+/* 占位符颜色 */
+::placeholder {
+    color: #98a2b3;
+}
